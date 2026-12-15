@@ -36,9 +36,8 @@ export const VideoSchema = z.object({
  */
 export const QuoteSchema = z.object({
   /* Host+path permalink of the quoted post, e.g. `x.com/handle/status/123`.
-   * Optional because X's DOM only exposes the status id reliably when the
-   * quote has media (photo/video permalink anchors); text-only quotes have
-   * no static URL we can extract. */
+   * Optional because shared links made by older extension versions can have
+   * quotes without it, and those links must keep decoding. */
   url: z.string().min(1).optional(),
   author: AuthorSchema,
   text: z.string(),

@@ -1,7 +1,13 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { buildShareFields } from '@clipped-page/shared/share';
 import { toMarkdown } from '@clipped-page/shared/format';
-import { extractTweetFromArticle, findTargetArticle, type ExtractedTweet } from '../lib/extract.js';
+import {
+  extractTweetFromArticle,
+  findEngagementBar,
+  findPostArticles,
+  findTargetArticle,
+  type ExtractedTweet,
+} from '../lib/extract.js';
 import { getClipAction, DEFAULT_CLIP_ACTION, type ClipAction } from '../lib/settings.js';
 
 const BUTTON_MARKER = 'data-clipped-injected';
@@ -34,8 +40,7 @@ function setupClipAction(): void {
 
 function setupMutationObserver(): void {
   const tryInject = () => {
-    const articles = document.querySelectorAll('article[data-testid="tweet"]');
-    articles.forEach((a) => injectButton(a as HTMLElement));
+    findPostArticles(document).forEach(injectButton);
   };
   tryInject();
   const obs = new MutationObserver(() => tryInject());
@@ -44,7 +49,7 @@ function setupMutationObserver(): void {
 
 function injectButton(article: HTMLElement): void {
   if (article.getAttribute(BUTTON_MARKER) === 'true') return;
-  const actionBar = article.querySelector('[role="group"]');
+  const actionBar = findEngagementBar(article);
   if (!actionBar) return;
 
   const btn = makeActionButton(CLIP_ICON, 'Clip on clipped.page', 'Clip');
