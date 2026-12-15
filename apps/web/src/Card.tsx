@@ -463,7 +463,7 @@ export function PrivacyPolicy() {
 
         <Section title="Permissions">
           <ul className="list-none p-0 m-0 space-y-1">
-            <li><span className="opacity-60">›</span> <b>activeTab</b> and host access to x.com / twitter.com — to add the <LogoMark size={15} className="inline align-[-0.2em] mx-px" /> button and read the post you clip.</li>
+            <li><span className="opacity-60">›</span> Host access to x.com / twitter.com — to add the <LogoMark size={15} className="inline align-[-0.2em] mx-px" /> button and read the post you clip.</li>
             <li><span className="opacity-60">›</span> <b>storage</b> — to remember your clip-button preference.</li>
           </ul>
         </Section>

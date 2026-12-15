@@ -44,7 +44,6 @@ Clip a post on x.com into a self-contained, shareable URL that renders the post 
 
 ## Permission justifications
 
-- **activeTab** — read the DOM of the post the user is currently viewing, only when they click the clip button.
 - **storage** — persist the user's clip-button action preference (open / copy / copy+open / share / copy-as-Markdown) via `chrome.storage.sync`.
 - **host_permissions (https://x.com/*, https://twitter.com/*)** — inject the clip button into post pages so the user can clip in place.
 
@@ -69,7 +68,7 @@ All produced at exact CWS sizes (see `assets/store/README.md` to regenerate):
 ## Submitting (manual — needs your Google login)
 
 1. Sign in at the CWS developer dashboard (publisher `e7c53128-ba46-4883-9ffb-ed583efe8a26`).
-2. Upload `.output/clipped-pageextension-1.0.0-chrome.zip`.
+2. Upload `.output/clipped-pageextension-<version>-chrome.zip`.
 3. Paste the listing fields above; upload screenshots + tiles from `assets/store/`.
 4. Privacy policy URL: https://clipped.page/privacy
 5. Fill single-purpose + permission justifications above; submit for review.
